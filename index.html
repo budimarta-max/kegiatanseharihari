@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Harianku - Game BIPA Dasar (Kegiatan Sehari-hari)</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandYellow: '#FFD166',
+                        brandPink: '#FF6B6B',
+                        brandGreen: '#06D6A0',
+                        brandBlue: '#118AB2',
+                        brandPurple: '#8338EC',
+                        brandDark: '#2B2D42',
+                        brandBg: '#FFF9EC'
+                    },
+                    fontFamily: {
+                        cartoon: ['Fredoka One', 'cursive'],
+                        sans: ['Nunito', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FFF9EC;
+            background-image: radial-gradient(#FFD166 1.5px, transparent 1.5px), radial-gradient(#FF6B6B 1.5px, #FFF9EC 1.5px);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+        }
+
+        .btn-cartoon {
+            transition: all 0.15s ease;
+            box-shadow: 0px 6px 0px #1E2029;
+        }
+        .btn-cartoon:hover {
+            transform: translateY(-2px);
+            box-shadow: 0px 8px 0px #1E2029;
+        }
+        .btn-cartoon:active {
+            transform: translateY(4px);
+            box-shadow: 0px 2px 0px #1E2029;
+        }
+
+        .card-cartoon {
+            border: 4px solid #2B2D42;
+            box-shadow: 8px 8px 0px #2B2D42;
+            border-radius: 24px;
+        }
+
+        .badge-cartoon {
+            border: 2px solid #2B2D42;
+            box-shadow: 3px 3px 0px #2B2D42;
+        }
+
+        /* Bounce Animation */
+        @keyframes bounce-gentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-bounce-gentle {
+            animation: bounce-gentle 2s infinite ease-in-out;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFE5AD;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FF6B6B;
+            border: 2px solid #2B2D42;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="font-sans text-brandDark min-h-screen flex flex-col justify-between p-3 md:p-6">
+
+    <!-- Header / Navbar -->
+    <header class="max-w-4xl mx-auto w-full flex justify-between items-center mb-4 bg-white p-4 rounded-2xl border-4 border-brandDark shadow-[6px_6px_0px_#2B2D42]">
+        <div class="flex items-center space-x-3">
+            <div class="w-12 h-12 bg-brandYellow rounded-2xl border-2 border-brandDark flex items-center justify-center text-2xl font-cartoon shadow-[2px_2px_0px_#2B2D42] animate-bounce-gentle">
+                🇮🇩
+            </div>
+            <div>
+                <h1 class="font-cartoon text-xl md:text-2xl text-brandDark tracking-wide">BIPA 1: Kegiatan Sehari-hari</h1>
+                <p class="text-xs md:text-sm font-bold text-gray-500">Materi Halaman 147–160 • Unit 9</p>
+            </div>
+        </div>
+        <div id="soundToggleBtn" onclick="toggleSound()" class="cursor-pointer bg-brandBg p-2 md:p-3 rounded-xl border-2 border-brandDark shadow-[2px_2px_0px_#2B2D42] hover:bg-yellow-100 transition">
+            <span id="soundIcon" class="text-xl md:text-2xl">🔊</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto w-full flex-grow flex flex-col justify-center my-2">
+
+        <!-- WELCOME SCREEN -->
+        <div id="welcomeScreen" class="bg-white card-cartoon p-6 md:p-10 text-center relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-brandYellow rounded-full opacity-50"></div>
+            <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-brandPink rounded-full opacity-40"></div>
+
+            <div class="relative z-10">
+                <span class="inline-block bg-brandPink text-white font-bold text-sm px-4 py-1 rounded-full badge-cartoon mb-3">Game Pembelajaran BIPA</span>
+                <h2 class="font-cartoon text-3xl md:text-5xl text-brandPurple mb-4 leading-tight">Ayo Belajar Kegiatan Sehari-hari! ☀️</h2>
+                <p class="text-base md:text-lg text-gray-700 font-semibold mb-6 max-w-2xl mx-auto">
+                    Uji kemampuan Bahasa Indonesia Anda dalam topik kosakata, membaca, menyimak, waktu/jam, dan tata bahasa. Selamat belajar!
+                </p>
+
+                <!-- Avatar Selection -->
+                <div class="mb-6">
+                    <p class="font-cartoon text-lg text-brandDark mb-3">Pilih Karakter Pertualanganmu:</p>
+                    <div class="flex justify-center space-x-4">
+                        <button onclick="selectAvatar('👨‍🎓')" class="avatar-btn w-16 h-16 text-3xl bg-blue-100 border-4 border-brandDark rounded-2xl shadow-[4px_4px_0px_#2B2D42] hover:scale-110 transition active:bg-blue-200">👨‍🎓</button>
+                        <button onclick="selectAvatar('👩‍🎓')" class="avatar-btn w-16 h-16 text-3xl bg-pink-100 border-4 border-brandDark rounded-2xl shadow-[4px_4px_0px_#2B2D42] hover:scale-110 transition active:bg-pink-200">👩‍🎓</button>
+                        <button onclick="selectAvatar('🧑‍💻')" class="avatar-btn w-16 h-16 text-3xl bg-green-100 border-4 border-brandDark rounded-2xl shadow-[4px_4px_0px_#2B2D42] hover:scale-110 transition active:bg-green-200">🧑‍💻</button>
+                        <button onclick="selectAvatar('🦊')" class="avatar-btn w-16 h-16 text-3xl bg-yellow-100 border-4 border-brandDark rounded-2xl shadow-[4px_4px_0px_#2B2D42] hover:scale-110 transition active:bg-yellow-200">🦊</button>
+                    </div>
+                </div>
+
+                <!-- Input Name -->
+                <div class="max-w-sm mx-auto mb-8">
+                    <input type="text" id="playerName" placeholder="Masukkan Nama Anda..." class="w-full text-center px-4 py-3 rounded-2xl border-4 border-brandDark text-lg font-bold focus:outline-none focus:ring-4 focus:ring-brandYellow shadow-[4px_4px_0px_#2B2D42]" value="Pemelajar BIPA">
+                </div>
+
+                <!-- Info Badges -->
+                <div class="grid grid-cols-3 gap-2 md:gap-4 max-w-lg mx-auto mb-8 text-center text-xs md:text-sm font-bold">
+                    <div class="bg-brandYellow p-3 rounded-xl badge-cartoon">
+                        <p class="text-lg">🎯 30</p>
+                        <p>Total Soal</p>
+                    </div>
+                    <div class="bg-brandGreen p-3 rounded-xl badge-cartoon text-white">
+                        <p class="text-lg">💯 100</p>
+                        <p>Nilai Maks</p>
+                    </div>
+                    <div class="bg-brandBlue p-3 rounded-xl badge-cartoon text-white">
+                        <p class="text-lg">⏳ ∞</p>
+                        <p>Tanpa Timer</p>
+                    </div>
+                </div>
+
+                <button onclick="startGame()" class="btn-cartoon w-full max-w-md bg-brandGreen text-white font-cartoon text-2xl py-4 rounded-2xl border-4 border-brandDark tracking-wider hover:bg-emerald-400">
+                    Mulai Main Sekarang! 🚀
+                </button>
+            </div>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quizScreen" class="hidden bg-white card-cartoon p-5 md:p-8 relative">
+            
+            <!-- Top Quiz Bar -->
+            <div class="flex flex-wrap justify-between items-center mb-4 gap-2 pb-3 border-b-4 border-gray-100">
+                <div class="flex items-center space-x-2">
+                    <span id="currentAvatar" class="text-3xl">👨‍🎓</span>
+                    <div>
+                        <span id="displayName" class="font-cartoon text-lg text-brandDark block leading-none">Pemelajar</span>
+                        <span id="categoryBadge" class="inline-block mt-1 bg-brandPurple text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full badge-cartoon">
+                            Kosakata
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Score & Progress -->
+                <div class="flex items-center space-x-4">
+                    <div class="bg-brandYellow px-3 py-1.5 rounded-xl border-2 border-brandDark font-cartoon text-sm md:text-base shadow-[2px_2px_0px_#2B2D42]">
+                        Skor: <span id="currentScore" class="text-brandPink text-lg">0</span>
+                    </div>
+                    <div class="font-cartoon text-base text-gray-600">
+                        Soal <span id="questionNum" class="text-brandBlue text-xl">1</span>/30
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 h-4 rounded-full border-2 border-brandDark overflow-hidden mb-6 p-0.5">
+                <div id="progressBar" class="bg-brandGreen h-full rounded-full transition-all duration-300" style="width: 3.33%;"></div>
+            </div>
+
+            <!-- Audio Reader Button & Audio Text -->
+            <div id="audioSection" class="hidden mb-4 p-4 bg-blue-50 border-3 border-brandBlue rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center space-x-3">
+                    <span class="text-3xl animate-pulse">🎧</span>
+                    <p id="audioText" class="text-sm font-bold text-brandDark italic">"Simak audio atau baca teks bacaan untuk menjawab."</p>
+                </div>
+                <button onclick="speakText()" class="btn-cartoon bg-brandBlue text-white font-bold text-xs px-4 py-2 rounded-xl border-2 border-brandDark flex items-center space-x-2 whitespace-nowrap">
+                    <span>🔊 Dengarkan Suara</span>
+                </button>
+            </div>
+
+            <!-- Reading Material Box (If Reading / Listening Question) -->
+            <div id="readingBox" class="hidden mb-5 p-4 bg-amber-50 border-3 border-amber-300 rounded-2xl max-h-48 overflow-y-auto text-sm leading-relaxed text-gray-800 font-semibold shadow-inner">
+                <div class="flex items-center space-x-2 mb-2 text-amber-800 font-cartoon">
+                    <span>📖</span> <span id="readingTitle">Teks Bacaan:</span>
+                </div>
+                <p id="readingContent"></p>
+            </div>
+
+            <!-- Question Box -->
+            <div class="mb-6">
+                <h3 id="questionText" class="font-cartoon text-lg md:text-2xl text-brandDark leading-snug">
+                    Memuat pertanyaan...
+                </h3>
+            </div>
+
+            <!-- Options Container -->
+            <div id="optionsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-6">
+                <!-- Options injected by JS -->
+            </div>
+
+            <!-- Explanation / Feedback Box -->
+            <div id="feedbackBox" class="hidden mb-6 p-4 rounded-2xl border-3 border-brandDark transition-all">
+                <div class="flex items-center space-x-2 font-cartoon text-lg mb-1" id="feedbackTitle">
+                    <!-- Title injected by JS -->
+                </div>
+                <p id="feedbackText" class="text-sm font-bold text-gray-700 leading-relaxed">
+                    <!-- Explanation injected by JS -->
+                </p>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="flex justify-between items-center pt-2">
+                <button id="ttsBtn" onclick="readQuestionTTS()" class="bg-gray-100 hover:bg-gray-200 text-brandDark font-bold text-xs md:text-sm px-4 py-2.5 rounded-xl border-2 border-brandDark shadow-[2px_2px_0px_#2B2D42] flex items-center space-x-1">
+                    <span>🗣️ Pelafalan Soal</span>
+                </button>
+
+                <button id="nextBtn" onclick="nextQuestion()" class="hidden btn-cartoon bg-brandYellow text-brandDark font-cartoon text-lg px-6 py-3 rounded-2xl border-3 border-brandDark hover:bg-yellow-300">
+                    Soal Berikutnya ➔
+                </button>
+            </div>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="resultScreen" class="hidden bg-white card-cartoon p-6 md:p-10 text-center relative overflow-hidden">
+            <div class="relative z-10">
+                <span class="text-6xl mb-2 inline-block animate-bounce-gentle" id="resultEmoji">🎉</span>
+                <h2 class="font-cartoon text-3xl md:text-5xl text-brandPurple mb-2">Hasil Petualanganmu!</h2>
+                <p class="text-sm md:text-base text-gray-600 font-bold mb-6" id="resultPlayerName">Selamat, Pemelajar!</p>
+
+                <!-- Big Score Badge -->
+                <div class="w-44 h-44 mx-auto bg-gradient-to-tr from-brandYellow to-amber-200 rounded-full border-4 border-brandDark flex flex-col justify-center items-center shadow-[6px_6px_0px_#2B2D42] mb-6">
+                    <span class="text-xs font-bold text-brandDark uppercase tracking-wider">Nilai Akhir</span>
+                    <span id="finalScore" class="font-cartoon text-5xl md:text-6xl text-brandPink my-1">100</span>
+                    <span id="scoreGrade" class="bg-brandGreen text-white text-xs font-cartoon px-3 py-0.5 rounded-full border border-brandDark">SANGAT BAIK</span>
+                </div>
+
+                <!-- Stats Breakdown -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-xl mx-auto mb-8 font-bold text-xs md:text-sm">
+                    <div class="bg-green-100 p-3 rounded-xl badge-cartoon text-green-900">
+                        <p class="text-lg">✅ <span id="correctCount">0</span></p>
+                        <p>Benar</p>
+                    </div>
+                    <div class="bg-red-100 p-3 rounded-xl badge-cartoon text-red-900">
+                        <p class="text-lg">❌ <span id="wrongCount">0</span></p>
+                        <p>Salah</p>
+                    </div>
+                    <div class="bg-blue-100 p-3 rounded-xl badge-cartoon text-blue-900">
+                        <p class="text-lg">🎯 <span id="accuracyPercent">0%</span></p>
+                        <p>Akurasi</p>
+                    </div>
+                    <div class="bg-purple-100 p-3 rounded-xl badge-cartoon text-purple-900">
+                        <p class="text-lg">⭐ <span id="starRating">3/3</span></p>
+                        <p>Bintang</p>
+                    </div>
+                </div>
+
+                <!-- Feedback Message -->
+                <div class="bg-amber-50 border-3 border-amber-300 p-4 rounded-2xl max-w-lg mx-auto mb-8 text-sm font-bold text-amber-900">
+                    <p id="resultComment">Luar biasa! Kamu sudah menguasai materi Kegiatan Sehari-hari dengan sangat baik!</p>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex flex-col sm:flex-row justify-center gap-4 max-w-md mx-auto">
+                    <button onclick="restartGame()" class="btn-cartoon w-full bg-brandYellow text-brandDark font-cartoon text-xl py-3 px-6 rounded-2xl border-3 border-brandDark hover:bg-yellow-300">
+                        🔄 Coba Lagi
+                    </button>
+                    <button onclick="showReviewModal()" class="btn-cartoon w-full bg-brandBlue text-white font-cartoon text-xl py-3 px-6 rounded-2xl border-3 border-brandDark hover:bg-cyan-600">
+                        📋 Review Jawaban
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- REVIEW MODAL -->
+    <div id="reviewModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white card-cartoon w-full max-w-3xl max-h-[85vh] flex flex-col p-6 relative">
+            <div class="flex justify-between items-center mb-4 pb-2 border-b-3 border-gray-200">
+                <h3 class="font-cartoon text-2xl text-brandDark">Review Pembahasan Soal</h3>
+                <button onclick="closeReviewModal()" class="text-2xl font-bold bg-red-100 text-red-600 w-10 h-10 rounded-xl border-2 border-brandDark hover:bg-red-200">✕</button>
+            </div>
+            <div id="reviewContainer" class="overflow-y-auto space-y-4 pr-2 flex-grow text-sm">
+                <!-- Review items injected by JS -->
+            </div>
+            <div class="mt-4 pt-2 text-right">
+                <button onclick="closeReviewModal()" class="btn-cartoon bg-brandGreen text-white font-cartoon px-6 py-2.5 rounded-xl border-2 border-brandDark">Tutup Review</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="max-w-4xl mx-auto w-full text-center mt-4 text-xs font-bold text-gray-500">
+        <p>BIPA Level 1 • Sahabatku Indonesia untuk Penutur Bahasa Arab • Kementerian Pendidikan dan Kebudayaan</p>
+    </footer>
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+    <!-- Game Logic JavaScript -->
+    <script>
+        // ==========================================
+        // 1. DATA SOAL (30 SOAL MATERI HALAMAN 147-160)
+        // ==========================================
+        const quizData = [
+            // --- KOSAKATA (1-10) ---
+            {
+                category: "Kosakata",
+                question: "Manakah kegiatan yang biasa dilakukan pada pagi hari setelah menghentikan tidur?",
+                options: ["Tidur", "Bangun", "Memasak", "Mengobrol"],
+                answer: 1,
+                explanation: "Kata 'bangun' berarti selesai tidur/terbangun di pagi hari (Halaman 147)."
+            },
+            {
+                category: "Kosakata",
+                question: "Aktivitas makan pada pagi hari sebelum memulai kegiatan disebut...",
+                options: ["Makan siang", "Makan malam", "Sarapan", "Istirahat"],
+                answer: 2,
+                explanation: "'Sarapan' adalah istilah khusus untuk makan di pagi hari (Halaman 148)."
+            },
+            {
+                category: "Kosakata",
+                question: "Isilah titik-titik berikut: 'Lukman ... Al-Qur'an setelah salat Subuh.'",
+                options: ["membaca", "memasak", "menonton", "mandi"],
+                answer: 0,
+                explanation: "Kegiatan yang sesuai dengan kitab Al-Qur'an adalah 'membaca' (Halaman 148)."
+            },
+            {
+                category: "Kosakata",
+                question: "Tempat siswa atau mahasiswa membaca buku dan mengerjakan tugas kuliah adalah...",
+                options: ["Kantin", "Perpustakaan", "Asrama", "Restoran"],
+                answer: 1,
+                explanation: "Perpustakaan adalah tempat membaca buku dan mengerjakan tugas (Halaman 151)."
+            },
+            {
+                category: "Kosakata",
+                question: "Kegiatan membersihkan badan dengan air di kamar mandi disebut...",
+                options: ["Berolahraga", "Memasak", "Mandi", "Tidur"],
+                answer: 2,
+                explanation: "'Mandi' bermakna membersihkan tubuh menggunakan air di kamar mandi (Halaman 147)."
+            },
+            {
+                category: "Kosakata",
+                question: "Pilihan kata kerja yang tepat: 'Lukman ... televisi di ruang keluarga bersama adiknya.'",
+                options: ["menonton", "membaca", "mandi", "berolahraga"],
+                answer: 0,
+                explanation: "Pasangan kata kerja yang tepat untuk 'televisi' adalah 'menonton' (Halaman 148)."
+            },
+            {
+                category: "Kosakata",
+                question: "Setelah makan malam, Lukman dan keluarganya ... di ruang tamu sambil santai.",
+                options: ["mengobrol", "mandi", "berolahraga", "memasak"],
+                answer: 0,
+                explanation: "'Mengobrol' berarti berbicara atau bercakap-cakap secara santai (Halaman 147)."
+            },
+            {
+                category: "Kosakata",
+                question: "Aktivitas menggerakkan tubuh untuk menjaga kesehatan selama 15-30 menit disebut...",
+                options: ["Kuliah", "Berolahraga", "Tidur", "Sarapan"],
+                answer: 1,
+                explanation: "'Berolahraga' adalah kegiatan fisik untuk menjaga kesehatan tubuh (Halaman 147 & 151)."
+            },
+            {
+                category: "Kosakata",
+                question: "Tempat makan yang berada di dalam lingkungan sekolah atau kampus dinamakan...",
+                options: ["Kantin", "Perpustakaan", "Kelas", "Restoran"],
+                answer: 0,
+                explanation: "Tempat makan di area kampus/sekolah disebut 'kantin' (Halaman 151)."
+            },
+            {
+                category: "Kosakata",
+                question: "Kegiatan menyiapkan dan mengolah makanan di dapur menggunakan kompor disebut...",
+                options: ["Memasak", "Membaca", "Mandi", "Kuliah"],
+                answer: 0,
+                explanation: "'Memasak' adalah aktivitas mengolah bahan makanan di dapur (Halaman 147)."
+            },
+
+            // --- MEMBACA BACAAN LUKMAN (11-15) ---
+            {
+                category: "Membaca",
+                readingTitle: "Kegiatan Sehari-hari Lukman",
+                readingText: "Lukman adalah dosen Bahasa Arab. Setiap hari dia bangun pukul 04.30. Setelah salat Subuh, dia membaca Alquran kemudian berolahraga. Pukul 06.00 Lukman mandi kemudian sarapan bersama keluarganya. Lukman pergi ke kampus pada pukul 07.00 dengan naik motor. Pukul 11.30 dia istirahat selama satu jam dan makan siang di restoran dekat kampus. Lukman pulang ke rumah pukul 16.00.",
+                question: "Apa pekerjaan Lukman berdasarkan teks bacaan?",
+                options: ["Mahasiswa", "Dosen Bahasa Arab", "Dokter", "Karyawan Bank"],
+                answer: 1,
+                explanation: "Pada kalimat pertama disebutkan 'Lukman adalah dosen Bahasa Arab' (Halaman 148)."
+            },
+            {
+                category: "Membaca",
+                readingTitle: "Kegiatan Sehari-hari Lukman",
+                readingText: "Lukman adalah dosen Bahasa Arab. Setiap hari dia bangun pukul 04.30. Setelah salat Subuh, dia membaca Alquran kemudian berolahraga. Pukul 06.00 Lukman mandi kemudian sarapan bersama keluarganya. Lukman pergi ke kampus pada pukul 07.00 dengan naik motor. Pukul 11.30 dia istirahat selama satu jam dan makan siang di restoran dekat kampus. Lukman pulang ke rumah pukul 16.00.",
+                question: "Pukul berapa Lukman bangun tidur setiap pagi?",
+                options: ["Pukul 04.00", "Pukul 04.30", "Pukul 05.00", "Pukul 06.00"],
+                answer: 1,
+                explanation: "Teks menyatakan 'Setiap hari dia bangun pukul 04.30' (Halaman 148)."
+            },
+            {
+                category: "Membaca",
+                readingTitle: "Kegiatan Sehari-hari Lukman",
+                readingText: "Lukman adalah dosen Bahasa Arab. Setiap hari dia bangun pukul 04.30. Setelah salat Subuh, dia membaca Alquran kemudian berolahraga. Pukul 06.00 Lukman mandi kemudian sarapan bersama keluarganya. Lukman pergi ke kampus pada pukul 07.00 dengan naik motor. Pukul 11.30 dia istirahat selama satu jam dan makan siang di restoran dekat kampus. Lukman pulang ke rumah pukul 16.00.",
+                question: "Kendaraan apa yang digunakan Lukman untuk pergi ke kampus?",
+                options: ["Mobil", "Bus", "Motor", "Sepeda"],
+                answer: 2,
+                explanation: "Dalam teks disebutkan 'Lukman pergi ke kampus... dengan naik motor' (Halaman 148)."
+            },
+            {
+                category: "Membaca",
+                readingTitle: "Kegiatan Sehari-hari Lukman",
+                readingText: "Lukman adalah dosen Bahasa Arab. Setiap hari dia bangun pukul 04.30. Setelah salat Subuh, dia membaca Alquran kemudian berolahraga. Pukul 06.00 Lukman mandi kemudian sarapan bersama keluarganya. Lukman pergi ke kampus pada pukul 07.00 dengan naik motor. Pukul 11.30 dia istirahat selama satu jam dan makan siang di restoran dekat kampus. Lukman pulang ke rumah pukul 16.00.",
+                question: "Di mana Lukman makan siang saat jam istirahat?",
+                options: ["Di kantin kampus", "Di rumah bersama keluarga", "Di restoran dekat kampus", "Di kelas"],
+                answer: 2,
+                explanation: "Disebutkan 'Dia makan siang di restoran dekat kampus' (Halaman 148)."
+            },
+            {
+                category: "Membaca",
+                readingTitle: "Kegiatan Sehari-hari Lukman",
+                readingText: "Lukman adalah dosen Bahasa Arab. Setiap hari dia bangun pukul 04.30. Setelah salat Subuh, dia membaca Alquran kemudian berolahraga. Pukul 06.00 Lukman mandi kemudian sarapan bersama keluarganya. Lukman pergi ke kampus pada pukul 07.00 dengan naik motor. Pukul 11.30 dia istirahat selama satu jam dan makan siang di restoran dekat kampus. Lukman pulang ke rumah pukul 16.00.",
+                question: "Pukul berapa Lukman pulang dari kampus?",
+                options: ["Pukul 14.00", "Pukul 15.00", "Pukul 16.00", "Pukul 17.00"],
+                answer: 2,
+                explanation: "Teks menyatakan 'Lukman pulang pada pukul 16.00' (Halaman 148)."
+            },
+
+            // --- MEMBACA BACAAN ZAINAB (16-20) ---
+            {
+                category: "Membaca",
+                readingTitle: "Kegiatan Sehari-hari Zainab",
+                readingText: "Nama saya Siti Zainab. Saya mahasiswa. Saya tinggal di asrama mahasiswa. Saya kuliah empat hari seminggu, hari Senin sampai Kamis. Setiap hari saya bangun pukul 04.00. Pada pukul 07.00 saya sarapan bersama teman-teman di kantin kampus. Pukul 13.00 saya kuliah lagi sampai pukul 15.00. Setelah selesai kuliah saya pergi ke perpustakaan. Pada hari Jumat saya tidak kuliah, saya pergi ke toko buku.",
+                question: "Berapa hari Zainab kuliah dalam satu minggu?",
+                options: ["3 hari", "4 hari", "5 hari", "6 hari"],
+                answer: 1,
+                explanation: "Teks menyebutkan 'Saya kuliah empat hari seminggu, hari Senin sampai Kamis' (Halaman 151)."
+            },
+            {
+                category: "Membaca",
+                readingTitle: "Kegiatan Sehari-hari Zainab",
+                readingText: "Nama saya Siti Zainab. Saya mahasiswa. Saya tinggal di asrama mahasiswa. Saya kuliah empat hari seminggu, hari Senin sampai Kamis. Setiap hari saya bangun pukul 04.00. Pada pukul 07.00 saya sarapan bersama teman-teman di kantin kampus. Pukul 13.00 saya kuliah lagi sampai pukul 15.00. Setelah selesai kuliah saya pergi ke perpustakaan. Pada hari Jumat saya tidak kuliah, saya pergi ke toko buku.",
+                question: "Di mana Siti Zainab tinggal selama menuntut ilmu?",
+                options: ["Di rumah orang tua", "Di restoran", "Di asrama mahasiswa", "Di hotel"],
+                answer: 2,
+                explanation: "Teks menyebutkan 'Saya tinggal di asrama mahasiswa' (Halaman 151)."
+            },
+            {
+                category: "Membaca",
+                readingTitle: "Kegiatan Sehari-hari Zainab",
+                readingText: "Nama saya Siti Zainab. Saya mahasiswa. Saya tinggal di asrama mahasiswa. Saya kuliah empat hari seminggu, hari Senin sampai Kamis. Setiap hari saya bangun pukul 04.00. Pada pukul 07.00 saya sarapan bersama teman-teman di kantin kampus. Pukul 13.00 saya kuliah lagi sampai pukul 15.00. Setelah selesai kuliah saya pergi ke perpustakaan. Pada hari Jumat saya tidak kuliah, saya pergi ke toko buku.",
+                question: "Apa yang dilakukan Zainab pada hari Jumat ketika tidak kuliah?",
+                options: ["Tidur seharian", "Pergi ke toko buku", "Pulang ke kampung", "Membaca di kelas"],
+                answer: 1,
+                explanation: "Pada teks tertulis 'Pada hari Jumat saya tidak kuliah. Saya biasanya pergi ke toko buku...' (Halaman 151)."
+            },
+            {
+                category: "Membaca",
+                readingTitle: "Kegiatan Sehari-hari Zainab",
+                readingText: "Nama saya Siti Zainab. Saya mahasiswa. Saya tinggal di asrama mahasiswa. Saya kuliah empat hari seminggu, hari Senin sampai Kamis. Setiap hari saya bangun pukul 04.00. Pada pukul 07.00 saya sarapan bersama teman-teman di kantin kampus. Pukul 13.00 saya kuliah lagi sampai pukul 15.00. Setelah selesai kuliah saya pergi ke perpustakaan. Pada hari Jumat saya tidak kuliah, saya pergi ke toko buku.",
+                question: "Ke mana Zainab pergi setelah selesai kuliah pada pukul 15.00?",
+                options: ["Ke pasar", "Ke perpustakaan", "Ke rumah orang tua", "Ke bioskop"],
+                answer: 1,
+                explanation: "Disebutkan 'setelah selesai kuliah saya salat lalu pergi ke perpustakaan...' (Halaman 151)."
+            },
+            {
+                category: "Membaca",
+                readingTitle: "Kegiatan Sehari-hari Zainab",
+                readingText: "Nama saya Siti Zainab. Saya mahasiswa. Saya tinggal di asrama mahasiswa. Saya kuliah empat hari seminggu, hari Senin sampai Kamis. Setiap hari saya bangun pukul 04.00. Pada pukul 07.00 saya sarapan bersama teman-teman di kantin kampus. Pukul 13.00 saya kuliah lagi sampai pukul 15.00. Setelah selesai kuliah saya pergi ke perpustakaan. Pada hari Jumat saya tidak kuliah, saya pergi ke toko buku.",
+                question: "Kapan Zainab biasanya pergi jalan-jalan bersama teman sekelasnya?",
+                options: ["Awal pekan", "Setiap malam", "Di akhir pekan", "Hari Senin"],
+                answer: 2,
+                explanation: "Teks menyatakan 'Di akhir pekan, saya pergi jalan-jalan bersama teman-teman...' (Halaman 151)."
+            },
+
+            // --- MENYIMAK / SIMAKAN (21-23) ---
+            {
+                category: "Menyimak",
+                hasAudioText: true,
+                audioContent: "Rudi bekerja sebagai karyawan bank di Surabaya. Dia bekerja lima hari seminggu, dari hari Senin sampai hari Jumat. Rudi bangun pukul 04.00 pagi.",
+                question: "Berdasarkan transkrip simakan, apa pekerjaan Rudi dan di mana dia bekerja?",
+                options: ["Dosen di Malang", "Karyawan bank di Surabaya", "Satpam di Jakarta", "Guru di Bandung"],
+                answer: 1,
+                explanation: "Transkrip Simakan 9.02 menyatakan 'Rudi bekerja sebagai karyawan bank di Surabaya' (Halaman 192/220)."
+            },
+            {
+                category: "Menyimak",
+                hasAudioText: true,
+                audioContent: "Luki dan Ahmad berencana pergi bersama pada hari Minggu. Luki berkata: 'Bagaimana jika kita pergi makan siang bersama keluarga di restoran?' Ahmad menjawab: 'Oke. Kapan kita pergi?' Luki menjawab: 'Pukul 11.00 ya.'",
+                question: "Pukul berapa Ahmad dan Luki berencana makan siang bersama di restoran pada hari Minggu?",
+                options: ["Pukul 09.00", "Pukul 10.00", "Pukul 11.00", "Pukul 13.00"],
+                answer: 2,
+                explanation: "Dalam percakapan Simakan 9.03 Luki mengajak makan siang pada pukul 11.00 (Halaman 193/221)."
+            },
+            {
+                category: "Menyimak",
+                hasAudioText: true,
+                audioContent: "Ahmad bekerja dari hari Senin sampai Jumat. Biasanya pada hari Sabtu malam pukul 19.00 Ahmad pergi ke mal atau menonton film.",
+                question: "Kegiatan apa yang biasa dilakukan Ahmad pada hari Sabtu malam?",
+                options: ["Bekerja lembur", "Pergi ke mal atau menonton film", "Belajar di perpustakaan", "Tidur lebih awal"],
+                answer: 1,
+                explanation: "Berdasarkan Simakan 9.03 Ahmad biasa pergi ke mal atau menonton film hari Sabtu malam (Halaman 193/221)."
+            },
+
+            // --- WAKTU DAN JAM (24-26) ---
+            {
+                category: "Waktu & Jam",
+                question: "Bagaimana cara menyatakan waktu '09.30' dalam bahasa Indonesia?",
+                options: ["Pukul sembilan tepat", "Pukul setengah sepuluh", "Pukul sepuluh kurang seperempat", "Pukul sembilan kurang setengah"],
+                answer: 1,
+                explanation: "Jam 09.30 dibaca 'pukul setengah sepuluh' atau 'sembilan lebih tiga puluh menit' (Halaman 150)."
+            },
+            {
+                category: "Waktu & Jam",
+                question: "Bagaimana cara menyatakan waktu '08.15' dalam ungkapan bahasa Indonesia?",
+                options: ["Pukul delapan lewat seperempat", "Pukul delapan lewat setengah", "Pukul sembilan kurang seperempat", "Pukul delapan tepat"],
+                answer: 0,
+                explanation: "Jam 08.15 dibaca 'pukul delapan lebih/lewat seperempat' atau 'delapan lebih lima belas menit' (Halaman 150)."
+            },
+            {
+                category: "Waktu & Jam",
+                question: "Ungkapan 'Pukul sebelas kurang sepuluh menit' menunjukkan angka jam...",
+                options: ["11.10", "10.50", "11.50", "10.10"],
+                answer: 1,
+                explanation: "Kurang 10 menit menuju jam 11 berarti jam 10.50 (Halaman 150)."
+            },
+
+            // --- TATA BAHASA & STRUKTUR (27-30) ---
+            {
+                category: "Tata Bahasa",
+                question: "Pertanyaan: 'Apakah Anda seorang guru?' jika dijawab NEGATIF untuk kata benda, yang benar adalah...",
+                options: ["Tidak, saya tidak guru.", "Tidak, saya bukan guru.", "Tidak, saya belum guru.", "Ya, saya tidak guru."],
+                answer: 1,
+                explanation: "Kata 'bukan' digunakan untuk menyangkal kata benda (penggalan Tata Bahasa Halaman 160)."
+            },
+            {
+                category: "Tata Bahasa",
+                question: "Pertanyaan: 'Apakah Ahmad sudah tidur?' jika dijawab NEGATIF untuk menyatakan belum terjadi, jawaban tepat adalah...",
+                options: ["Tidak, Ahmad bukan tidur.", "Tidak, Ahmad belum tidur.", "Tidak, Ahmad tidak tidur.", "Ya, Ahmad belum tidur."],
+                answer: 1,
+                explanation: "Pasangan penyangkalan untuk kata 'sudah' adalah 'belum' (Halaman 160)."
+            },
+            {
+                category: "Tata Bahasa",
+                question: "Pertanyaan: 'Apakah Lukman akan pergi naik mobil?' jika dijawab NEGATIF untuk kata kerja, kalimat yang tepat adalah...",
+                options: ["Tidak, Lukman tidak pergi naik mobil.", "Tidak, Lukman bukan pergi naik mobil.", "Tidak, Lukman belum pergi naik mobil.", "Ya, Lukman tidak pergi."],
+                answer: 0,
+                explanation: "Kata 'tidak' digunakan untuk menyangkal kata kerja/predikat tindakan (Halaman 160)."
+            },
+            {
+                category: "Tata Bahasa",
+                question: "Urutan penanda waktu yang tepat dalam paragraf deskripsi kegiatan adalah...",
+                options: ["Kemudian, Pertama, Setelah itu", "Pertama, Kemudian / Setelah itu, Terakhir", "Terakhir, Lalu, Pertama", "Setelah itu, Terakhir, Pertama"],
+                answer: 1,
+                explanation: "Urutan kronologis narasi kegiatan menggunakan 'Pertama', 'Kemudian/Setelah itu', dan diakhiri 'Terakhir' (Halaman 154)."
+            }
+        ];
+
+        // ==========================================
+        // 2. STATE GAME & VARIABEL
+        // ==========================================
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let correctCount = 0;
+        let wrongCount = 0;
+        let selectedAvatar = '👨‍🎓';
+        let playerName = 'Pemelajar';
+        let userAnswers = []; // Store user selections for review
+        let isSoundOn = true;
+
+        // Web Audio API Synthesizer for SFX
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new AudioContext();
+            }
+        }
+
+        function playSound(type) {
+            if (!isSoundOn) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(400, now);
+                    osc.frequency.exponentialRampToValueAtTime(800, now + 0.08);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } else if (type === 'correct') {
+                    // Happy chord arpeggio
+                    const freqs = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                    freqs.forEach((f, idx) => {
+                        const o = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        o.type = 'triangle';
+                        o.frequency.setValueAtTime(f, now + idx * 0.08);
+                        g.connect(audioCtx.destination);
+                        g.gain.setValueAtTime(0.2, now + idx * 0.08);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+                        o.start(now + idx * 0.08);
+                        o.stop(now + idx * 0.08 + 0.25);
+                    });
+                } else if (type === 'wrong') {
+                    // Sad double buzz
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.setValueAtTime(180, now + 0.12);
+                    gain.gain.setValueAtTime(0.25, now);
+                    gain.gain.linearRampToValueAtTime(0.01, now + 0.3);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                } else if (type === 'victory') {
+                    // Fanfare
+                    const notes = [440, 554.37, 659.25, 880];
+                    notes.forEach((f, idx) => {
+                        const o = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        o.type = 'sine';
+                        o.frequency.setValueAtTime(f, now + idx * 0.12);
+                        g.connect(audioCtx.destination);
+                        g.gain.setValueAtTime(0.25, now + idx * 0.12);
+                        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.4);
+                        o.start(now + idx * 0.12);
+                        o.stop(now + idx * 0.12 + 0.4);
+                    });
+                }
+            } catch (e) {
+                console.log("Audio play error:", e);
+            }
+        }
+
+        function toggleSound() {
+            isSoundOn = !isSoundOn;
+            document.getElementById('soundIcon').innerText = isSoundOn ? "🔊" : "🔇";
+            if (isSoundOn) playSound('click');
+        }
+
+        function selectAvatar(emoji) {
+            selectedAvatar = emoji;
+            playSound('click');
+            document.querySelectorAll('.avatar-btn').forEach(btn => {
+                if (btn.innerText === emoji) {
+                    btn.classList.add('ring-4', 'ring-brandPurple', 'bg-purple-200');
+                } else {
+                    btn.classList.remove('ring-4', 'ring-brandPurple', 'bg-purple-200');
+                }
+            });
+        }
+
+        // ==========================================
+        // 3. GAME CONTROL FUNCTIONS
+        // ==========================================
+        function startGame() {
+            initAudio();
+            playSound('click');
+            
+            const nameInput = document.getElementById('playerName').value.trim();
+            if (nameInput !== "") {
+                playerName = nameInput;
+            }
+
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+
+            document.getElementById('currentAvatar').innerText = selectedAvatar;
+            document.getElementById('displayName').innerText = playerName;
+
+            currentQuestionIndex = 0;
+            score = 0;
+            correctCount = 0;
+            wrongCount = 0;
+            userAnswers = [];
+
+            updateScoreUI();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = quizData[currentQuestionIndex];
+
+            // Reset UI
+            document.getElementById('feedbackBox').classList.add('hidden');
+            document.getElementById('nextBtn').classList.add('hidden');
+            
+            // Category Badge
+            document.getElementById('categoryBadge').innerText = q.category;
+            
+            // Numbers & Progress
+            document.getElementById('questionNum').innerText = currentQuestionIndex + 1;
+            const progressPercent = ((currentQuestionIndex + 1) / quizData.length) * 100;
+            document.getElementById('progressBar').style.width = `${progressPercent}%`;
+
+            // Question Text
+            document.getElementById('questionText').innerText = q.question;
+
+            // Reading Box Check
+            const readingBox = document.getElementById('readingBox');
+            if (q.readingText) {
+                readingBox.classList.remove('hidden');
+                document.getElementById('readingTitle').innerText = q.readingTitle || "Teks Bacaan:";
+                document.getElementById('readingContent').innerText = q.readingText;
+            } else {
+                readingBox.classList.add('hidden');
+            }
+
+            // Audio Section Check (Listening Questions)
+            const audioSection = document.getElementById('audioSection');
+            if (q.hasAudioText) {
+                audioSection.classList.remove('hidden');
+                document.getElementById('audioText').innerText = `"${q.audioContent}"`;
+            } else {
+                audioSection.classList.add('hidden');
+            }
+
+            // Options
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            const optionPrefixes = ["A", "B", "C", "D"];
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `option-btn btn-cartoon w-full text-left p-4 rounded-2xl border-3 border-brandDark bg-white hover:bg-amber-50 flex items-center space-x-3 text-sm md:text-base font-bold text-brandDark`;
+                btn.onclick = () => selectOption(idx);
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl bg-brandYellow border-2 border-brandDark flex items-center justify-center font-cartoon text-brandDark shadow-[1px_1px_0px_#2B2D42] shrink-0">${optionPrefixes[idx]}</span>
+                    <span>${opt}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function selectOption(selectedIdx) {
+            const q = quizData[currentQuestionIndex];
+            const buttons = document.querySelectorAll('.option-btn');
+
+            // Disable all buttons after selection
+            buttons.forEach(btn => btn.disabled = true);
+
+            const isCorrect = (selectedIdx === q.answer);
+
+            // Record user answer
+            userAnswers.push({
+                questionNum: currentQuestionIndex + 1,
+                question: q.question,
+                selectedOption: q.options[selectedIdx],
+                correctOption: q.options[q.answer],
+                isCorrect: isCorrect,
+                explanation: q.explanation
+            });
+
+            if (isCorrect) {
+                playSound('correct');
+                score += Math.round(100 / quizData.length); // ~3.33 points each
+                correctCount++;
+                
+                buttons[selectedIdx].classList.remove('bg-white', 'hover:bg-amber-50');
+                buttons[selectedIdx].classList.add('bg-green-200', 'border-green-800');
+
+                showFeedback(true, "Benar Sekali! 🎉", q.explanation);
+            } else {
+                playSound('wrong');
+                wrongCount++;
+
+                buttons[selectedIdx].classList.remove('bg-white', 'hover:bg-amber-50');
+                buttons[selectedIdx].classList.add('bg-red-200', 'border-red-800');
+
+                // Highlight correct answer
+                buttons[q.answer].classList.remove('bg-white', 'hover:bg-amber-50');
+                buttons[q.answer].classList.add('bg-green-100', 'border-green-600');
+
+                showFeedback(false, "Kurang Tepat! 😅", q.explanation);
+            }
+
+            updateScoreUI();
+            document.getElementById('nextBtn').classList.remove('hidden');
+        }
+
+        function showFeedback(isCorrect, title, explanation) {
+            const box = document.getElementById('feedbackBox');
+            const titleEl = document.getElementById('feedbackTitle');
+            const textEl = document.getElementById('feedbackText');
+
+            box.classList.remove('hidden', 'bg-green-50', 'bg-red-50', 'border-green-600', 'border-red-600');
+
+            if (isCorrect) {
+                box.classList.add('bg-green-50', 'border-green-600');
+                titleEl.className = 'flex items-center space-x-2 font-cartoon text-lg mb-1 text-green-700';
+                titleEl.innerHTML = `<span>✅</span> <span>${title}</span>`;
+            } else {
+                box.classList.add('bg-red-50', 'border-red-600');
+                titleEl.className = 'flex items-center space-x-2 font-cartoon text-lg mb-1 text-red-700';
+                titleEl.innerHTML = `<span>💡</span> <span>${title}</span>`;
+            }
+
+            textEl.innerText = explanation;
+        }
+
+        function updateScoreUI() {
+            // Adjust max score to exactly 100 on last question if needed
+            let displayScore = Math.min(100, Math.round((correctCount / quizData.length) * 100));
+            document.getElementById('currentScore').innerText = displayScore;
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < quizData.length) {
+                loadQuestion();
+            } else {
+                finishGame();
+            }
+        }
+
+        function finishGame() {
+            playSound('victory');
+
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+
+            const finalScoreVal = Math.round((correctCount / quizData.length) * 100);
+
+            document.getElementById('resultPlayerName').innerText = `Hebat sekali, ${playerName}!`;
+            document.getElementById('finalScore').innerText = finalScoreVal;
+            document.getElementById('correctCount').innerText = correctCount;
+            document.getElementById('wrongCount').innerText = wrongCount;
+
+            const accuracy = Math.round((correctCount / quizData.length) * 100);
+            document.getElementById('accuracyPercent').innerText = `${accuracy}%`;
+
+            const gradeEl = document.getElementById('scoreGrade');
+            const emojiEl = document.getElementById('resultEmoji');
+            const commentEl = document.getElementById('resultComment');
+            const starEl = document.getElementById('starRating');
+
+            if (finalScoreVal >= 85) {
+                gradeEl.innerText = "SANGAT BAIK (A)";
+                gradeEl.className = "bg-brandGreen text-white text-xs font-cartoon px-3 py-0.5 rounded-full border border-brandDark";
+                emojiEl.innerText = "🏆";
+                commentEl.innerText = "Luar biasa! Kamu telah menguasai kosakata dan ungkapan Kegiatan Sehari-hari BIPA Dasar dengan sempurna!";
+                starEl.innerText = "⭐⭐⭐";
+                // Trigger Confetti
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            } else if (finalScoreVal >= 70) {
+                gradeEl.innerText = "BAIK (B)";
+                gradeEl.className = "bg-brandBlue text-white text-xs font-cartoon px-3 py-0.5 rounded-full border border-brandDark";
+                emojiEl.innerText = "🌟";
+                commentEl.innerText = "Bagus sekali! Pemahamanmu tentang materi Unit 9 sudah sangat baik. Tingkatkan terus!";
+                starEl.innerText = "⭐⭐";
+            } else {
+                gradeEl.innerText = "CUKUP (C)";
+                gradeEl.className = "bg-brandYellow text-brandDark text-xs font-cartoon px-3 py-0.5 rounded-full border border-brandDark";
+                emojiEl.innerText = "📚";
+                commentEl.innerText = "Usaha yang bagus! Pelajari kembali materi bacaan dan kosakata Unit 9 untuk hasil yang lebih maksimal.";
+                starEl.innerText = "⭐";
+            }
+        }
+
+        function restartGame() {
+            playSound('click');
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('welcomeScreen').classList.remove('hidden');
+        }
+
+        // ==========================================
+        // 4. TEXT-TO-SPEECH (TTS) & AUDIO SIMULATION
+        // ==========================================
+        function speakText() {
+            playSound('click');
+            const q = quizData[currentQuestionIndex];
+            if (q.audioContent) {
+                runSpeechSynthesis(q.audioContent);
+            }
+        }
+
+        function readQuestionTTS() {
+            playSound('click');
+            const q = quizData[currentQuestionIndex];
+            runSpeechSynthesis(q.question);
+        }
+
+        function runSpeechSynthesis(textToSpeak) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel(); // Stop current speech
+                const utterance = new SpeechSynthesisUtterance(textToSpeak);
+                utterance.lang = 'id-ID'; // Indonesian
+                utterance.rate = 0.9; // Slightly slower for language learners
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Fitur Text-to-Speech tidak didukung di browser ini.");
+            }
+        }
+
+        // ==========================================
+        // 5. REVIEW MODAL FUNCTIONS
+        // ==========================================
+        function showReviewModal() {
+            playSound('click');
+            const container = document.getElementById('reviewContainer');
+            container.innerHTML = '';
+
+            userAnswers.forEach(ans => {
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-xl border-2 border-brandDark ${ans.isCorrect ? 'bg-green-50 border-green-500' : 'bg-red-50 border-red-500'}`;
+                
+                card.innerHTML = `
+                    <div class="flex items-center justify-between font-bold mb-1">
+                        <span class="font-cartoon text-brandDark">Soal #${ans.questionNum}</span>
+                        <span class="${ans.isCorrect ? 'text-green-700' : 'text-red-700'} font-bold">
+                            ${ans.isCorrect ? '✅ Benar (+3.33)' : '❌ Salah'}
+                        </span>
+                    </div>
+                    <p class="font-bold text-gray-800 mb-2">${ans.question}</p>
+                    <div class="text-xs space-y-1 mb-2">
+                        <p class="${ans.isCorrect ? 'text-green-800' : 'text-red-800'}"><strong>Jawaban Anda:</strong> ${ans.selectedOption}</p>
+                        ${!ans.isCorrect ? `<p class="text-green-800"><strong>Jawaban Benar:</strong> ${ans.correctOption}</p>` : ''}
+                    </div>
+                    <p class="text-xs text-gray-600 bg-white p-2 rounded-lg border border-gray-300"><strong>Pembahasan:</strong> ${ans.explanation}</p>
+                `;
+                container.appendChild(card);
+            });
+
+            document.getElementById('reviewModal').classList.remove('hidden');
+        }
+
+        function closeReviewModal() {
+            playSound('click');
+            document.getElementById('reviewModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
